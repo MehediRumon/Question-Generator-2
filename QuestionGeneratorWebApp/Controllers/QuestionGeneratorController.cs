@@ -278,12 +278,12 @@ namespace QuestionGeneratorWebApp.Controllers
         private void AddSubjectNameToDoc(string filePath, string subjectList, string sequenceList)
         {
             var subjects = subjectList
-                            .Split(',', (char)StringSplitOptions.RemoveEmptyEntries)
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
                             .Select(s => s.Trim())
                             .ToList();
 
             var sequences = sequenceList
-                            .Split(',', (char)StringSplitOptions.RemoveEmptyEntries)
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
                             .Select(s => s.Trim())
                             .ToList();
 
@@ -309,7 +309,7 @@ namespace QuestionGeneratorWebApp.Controllers
                         string subject = subjects[i];
                         string seq = sequences[i];
 
-                        var parts = seq.Split('-', (char)StringSplitOptions.RemoveEmptyEntries);
+                        var parts = seq.Split('-', StringSplitOptions.RemoveEmptyEntries);
                         if (parts.Length != 2 ||
                             !int.TryParse(parts[0], out int start) ||
                             !int.TryParse(parts[1], out int end))

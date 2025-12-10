@@ -273,15 +273,9 @@ public static class SaqQuestionGenerator
             GC.WaitForPendingFinalizers();
         }
 
-        // If still empty, try fallback: read all text and split by double newlines
-        if (results.Count == 0)
-        {
-            var all = File.ReadAllText(samplePath);
-            var blocks = all.Split(new[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
-            foreach (var b in blocks)
-                results.Add(new SampleQ { Raw = b.Trim(), Bangla = b.Trim() });
-        }
-
+        // If still empty after trying Interop-based extraction, return empty list
+        // Note: Fallback to plain text reading is not feasible for .docx files (they are binary)
+        // If no questions are extracted, ensure SaqSample.docx has proper structure
         return results;
     }
 }

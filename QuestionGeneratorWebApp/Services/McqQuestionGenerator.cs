@@ -45,7 +45,7 @@ public static class McqQuestionGenerator
         string outputFileName = $"GeneratedQuestions_{DateTime.Now:yyyyMMdd_HHmmss}.docx";
         string finalDocPath = Path.Combine(outputDirectoryPath, outputFileName);
 
-        // samplePath এর folder থেকে Sample.docx ধরা হচ্ছে // Original comment, no longer relevant to outputPath. Using samplePath.
+        // Load the McqSample.docx template from the Question folder
         string samplePath = Path.Combine(Directory.GetCurrentDirectory(), "Question", "McqSample.docx");
 
         if (!File.Exists(samplePath))
