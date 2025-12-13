@@ -264,11 +264,23 @@ Monitor Windows Event Viewer for Office Interop errors.
 
 ## Troubleshooting
 
+> **📖 For comprehensive troubleshooting, see [QuestionGeneratorWebApp/TROUBLESHOOTING.md](QuestionGeneratorWebApp/TROUBLESHOOTING.md)**
+
+### Issue: "Could not load file or assembly 'office'"
+This is the most common deployment issue. See detailed solutions in TROUBLESHOOTING.md.
+
+**Quick fix:**
+1. Ensure Microsoft Office is installed on the server
+2. Install Office Primary Interop Assemblies
+3. Run: `dotnet clean && dotnet build` in the application directory
+4. Configure DCOM permissions (see TROUBLESHOOTING.md)
+
 ### Issue: Office Interop Fails in IIS
 **Solution:**
 1. Configure DCOM permissions for Microsoft Word
 2. Ensure IIS Application Pool identity has permissions
 3. Run Application Pool under an interactive user account (development only)
+4. See TROUBLESHOOTING.md for detailed DCOM configuration steps
 
 ### Issue: Permission Denied for Generated Files
 **Solution:**

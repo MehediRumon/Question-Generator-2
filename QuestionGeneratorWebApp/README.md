@@ -14,8 +14,9 @@ A modern web application for generating MCQ (Multiple Choice Questions) and SAQ 
 ## Requirements
 
 - .NET 8.0 SDK or later
-- Microsoft Word (for Office Interop functionality)
-- Windows environment (for Microsoft.Office.Interop.Word)
+- **Microsoft Word** (must be installed on the system)
+- **Windows environment** (Office Interop only works on Windows)
+- **Office Primary Interop Assemblies** (typically installed with Office)
 
 ## Getting Started
 
@@ -23,21 +24,37 @@ A modern web application for generating MCQ (Multiple Choice Questions) and SAQ 
 
 1. Clone the repository
 2. Navigate to the QuestionGeneratorWebApp directory
-3. Restore dependencies:
+3. **Ensure Microsoft Office is installed on your system**
+4. Restore dependencies:
    ```bash
    dotnet restore
    ```
 
 ### Running the Application
 
-1. Build and run the application:
+1. Clean and build the application (important after first clone):
+   ```bash
+   dotnet clean
+   dotnet build
+   ```
+
+2. Run the application:
    ```bash
    dotnet run
    ```
 
-2. Open your browser and navigate to:
+3. Open your browser and navigate to:
    - Web UI: `http://localhost:5000` or `https://localhost:5001`
    - Swagger API: `http://localhost:5000/swagger` or `https://localhost:5001/swagger`
+
+### Troubleshooting
+
+If you encounter errors like "Could not load file or assembly 'office'", please refer to the comprehensive [TROUBLESHOOTING.md](TROUBLESHOOTING.md) guide which covers:
+- Installing Office Primary Interop Assemblies
+- DCOM configuration
+- Permission issues
+- Architecture mismatches
+- Server deployment specific issues
 
 ## Usage
 
