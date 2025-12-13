@@ -155,7 +155,7 @@ The application uses the following default settings:
 - **Framework**: ASP.NET Core 8.0
 - **API**: REST API with Swagger documentation
 - **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
-- **Document Processing**: Microsoft.Office.Interop.Word
+- **Document Processing**: Microsoft.Office.Interop.Word (with `EmbedInteropTypes=False` for web deployment)
 - **File Management**: Multi-part form data for uploads
 
 ## Notes
@@ -164,6 +164,7 @@ The application uses the following default settings:
 - Uploaded documents are processed and saved in the `Uploads` folder
 - Sample templates (McqSample.docx and SaqSample.docx) must be present in the `Question` folder
 - The application requires Microsoft Word to be installed for Office Interop functionality
+- **Important**: The project is configured with `EmbedInteropTypes=False` for the Office Interop package to ensure proper assembly loading in web deployments
 
 ## License
 
